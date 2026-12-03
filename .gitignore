@@ -1,0 +1,12 @@
+node_modules/
+out/
+voice/
+*.mp4
+*.mp3
+*.pcm
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "name": "sketch-explainer-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "2D hand-drawn graph-paper vertical explainer reel: Kenapa Tembok Bawah Selalu Ngelupas (Rising Damp) + Cover Thumbnail",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "still": "node scripts/render-stills.mjs",
+    "cover": "node scripts/render-cover.mjs",
+    "render": "node scripts/render-video.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.544",
+    "@remotion/cli": "4.0.544",
+    "@remotion/renderer": "4.0.544",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "4.0.544"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "typescript": "^5.7.2"
+  }
+}
