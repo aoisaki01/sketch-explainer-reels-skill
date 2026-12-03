@@ -1,13 +1,18 @@
-# Sketch Explainer Reels — Agent Skill (`v2.0`)
+# Sketch Explainer Reels — Agent Skill (`v3.0`)
 
-An open **Agent Skill** for autonomously producing high-retention vertical **9:16 (`1080×1920`, `30fps`) 2D hand-drawn graph-paper explainer reels** (TikTok, Instagram Reels, YouTube Shorts) with **Remotion**, **live physics SVG animations**, **cinema camera zoom/shake**, **expressive AI voice-overs (Gemini 3.8 TTS or ElevenLabs v3)**, **Whisper word-level subtitle sync**, and matching **9:16 + 3:4 Cover Thumbnails**.
+An open **Agent Skill** for autonomously producing high-retention vertical **9:16 (`1080×1920`, `30fps`) 100% 2D hand-drawn graph-paper explainer reels** (TikTok, Instagram Reels, YouTube Shorts — zero 3D) with **Remotion**, the **v3.0 2D Motion Engine** (**Hand-Drawn Line Boil**, **X-Ray Inspect Loupe `<clipPath>` cutaway**, **Squash & Stretch + Dust Puffs**, **Highlighter Wipe**, **Comic Impact Burst**, **Live Draw-On Arrows**, **Rolling Counters**, and **2D Foley SFX**), **expressive AI voice-overs (Gemini 3.8 TTS or ElevenLabs v3)**, **Whisper word-level subtitle sync**, and matching **9:16 + 3:4 Cover Thumbnails**.
 
 ---
 
 ## Features
 
-- **100% Self-Contained Remotion Starter Template** — includes local `.woff2` fonts (`Inter` + `Patrick Hand`), looped background music (`bgm.wav`), tactile sound effects (`pop`, `ding`, `whoosh`, `slam`), and Windows/Linux/macOS-safe dynamic port render scripts.
-- **Kinetic Camera & Live SVG Physics** — `SceneWrapper` supports smooth `zoom-in`, `zoom-out`, `breathe`, and impact `shakeAtFrame`; artwork components use `useCurrentFrame()` for continuous swinging hanging lamps, spinning impellers/fans, flowing `strokeDashoffset` wind/water streams, bouncing coins, and beating hearts.
+- **100% Self-Contained Remotion Starter Template** — includes local `.woff2` fonts (`Inter` + `Patrick Hand`), looped background music (`bgm.wav`), 7 layered 2D Foley SFX (`pop`, `ding`, `whoosh`, `slam`, `scribble`, `paper_flip`, `tick` + Python synth script), and Windows/Linux/macOS-safe dynamic port render scripts.
+- **v3.0 2D Motion Engine (100% 2D, Zero 3D)**:
+  - **Hand-Drawn Line Boil & 2D Parallax** — subtle ~6fps `feTurbulence` seed wobble on ink outlines + gentle drifting architect graph paper.
+  - **X-Ray "Inspect Loupe" Cutaway + Targeted Zoom** — smoothly zooms in on a normal closed object (e.g. water pump or roof) and pops in a hand-drawn 2D magnifying glass (`<clipPath>`) revealing live internal physics (spinning impeller, vortex, foil reflecting heat, cross-ventilation).
+  - **Squash & Stretch Landing + 2D Dust Puffs** (`SquashLand`, `DustPuffs`) for snappy physical entrances onto the wooden shelf.
+  - **Highlighter Wipe + Camera Impact Shake + Comic Speed-Lines Burst** (`highlighter-wipe`, `shakeAtFrame`, `ComicImpactBurst`).
+  - **Live Self-Drawing Callout Arrows & Rolling Counters** (`SketchDrawArrow`, `RollingCounter`).
 - **Anti-Robot Expressive Voice-Over Pipeline**:
   - **Gemini 3.8 Flash TTS (`Puck`, `Fenrir`, `Kore`, `Zephyr`)** — 3-part acting-director prompt (persona/audience, pacing, per-paragraph emotion dynamics) in 1 single API call.
   - **ElevenLabs v3 (Optional)** — inline vocal emotion tags (`[surprised]`, `[laughs]`, `[whispers]`, `[excited]`).

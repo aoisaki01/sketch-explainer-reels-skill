@@ -7,11 +7,11 @@ description: >-
   SVG animations, expressive AI voice-over, Whisper word-level subtitle sync, and cover thumbnails).
 ---
 
-# Creating Sketch Explainer Reels (v2.0 — Kinetic Edition)
+# Creating Sketch Explainer Reels (v3.0 — 2D Motion Engine & X-Ray Inspect Edition)
 
 ## Overview
 
-Produce vertical `1080×1920`, `30fps` 2D hand-drawn graph-paper explainer videos by scaffolding from the bundled self-contained Remotion template (`./template`), generating expressive anti-robot voice-over audio (**Gemini 3.8 Flash TTS** or **ElevenLabs v3**), syncing every caption word and scene transition via **Whisper acoustic word timestamps**, crafting bespoke **live-animated physics SVG artwork** with **cinema camera zoom/shake**, and rendering both the final MP4 and matching **9:16 + 3:4 Cover Thumbnails**.
+Produce vertical `1080×1920`, `30fps` **100% 2D hand-drawn graph-paper** explainer videos (zero 3D) by scaffolding from the bundled self-contained Remotion template (`./template`), generating expressive anti-robot voice-over audio (**Gemini 3.8 Flash TTS** or **ElevenLabs v3**), syncing every caption word and scene transition via **Whisper acoustic word timestamps**, crafting bespoke **v3.0 2D Motion Engine** artwork (**Hand-Drawn Line Boil**, **X-Ray Inspect Loupe `<clipPath>` cutaway + targeted zoom**, **Squash & Stretch + Dust Puffs**, **Highlighter Wipe**, **Comic Impact Burst**, **Live Self-Drawing Arrows**, **Rolling Counters**, and **2D Foley SFX**), and rendering both the final MP4 and matching **9:16 + 3:4 Cover Thumbnails**.
 
 ## When to Use
 
@@ -32,7 +32,7 @@ python "<skill-dir>/scripts/scaffold_project.py" --target "<target-project-dir>"
 cd "<target-project-dir>"
 npm install --no-audit --no-fund
 ```
-This copies the local `.woff2` fonts (`Inter` + `Patrick Hand`), looped `bgm.wav`, tactile SFX (`pop`, `ding`, `whoosh`, `slam`), `SceneWrapper` (with camera zoom/shake), `CaptionPill`, `SketchPrimitives`, and dynamic-port render scripts (`getFreePort()` to avoid Windows Hyper-V/WinNAT excluded ports).
+This copies the local `.woff2` fonts (`Inter` + `Patrick Hand`), looped `bgm.wav`, 7 tactile 2D Foley SFX (`pop`, `ding`, `whoosh`, `slam`, `scribble`, `paper_flip`, `tick`), `FontsAndFilters` (Hand-Drawn Line Boil), `GraphPaperBackground` (subtle 2D parallax), `SceneWrapper` (camera zoom/shake, `highlighter-wipe`, and targeted `inspectZoom`), `MotionV3Primitives`, `InspectLoupeExamples`, `CaptionPill`, `SketchPrimitives`, and dynamic-port render scripts (`getFreePort()` to avoid Windows Hyper-V/WinNAT excluded ports).
 
 ### 2. Generate Expressive Anti-Robot Voice-Over & Exact Whisper Word Sync
 - **Option A — Gemini 3.8 / 3.1 / 2.5 Flash TTS (Recommended, Free-Tier Friendly):**
@@ -49,13 +49,15 @@ This copies the local `.woff2` fonts (`Inter` + `Patrick Hand`), looped `bgm.wav
 - **Option C — User-Provided Audio:**
   - Copy the user's audio into `public/audio/voiceover.mp3`, run Whisper word alignment, and map to the 7 scenes.
 
-### 3. Build Bespoke Live-Animated Physics Artwork, 7 Kinetic Scenes, & Cover Thumbnail
-Never reuse static cards or generic icons. Craft topic-specific hand-drawn `#sketch-wobble` SVGs using `useCurrentFrame()` for **continuous living motion**:
-- **Hanging lamps / fans:** gently swinging (`rotate(Math.sin(frame * 0.14) * 12)`) or spinning (`rotate((frame * 12) % 360)`).
-- **Fluids, wind, heat, & gas:** flowing streamlines via animated `strokeDashoffset={-frame * 5}` and looping rising waves.
-- **Mechanical parts:** spinning impellers, opening/closing one-way valves, rising thermometer mercury, vibrating overloaded motors/ACs, pouring dippers, bouncing coins, and beating hearts.
+### 3. Build Bespoke v3.0 2D Motion Engine Artwork, 7 Kinetic Scenes, & Cover Thumbnail
+Never reuse static cards or generic icons, and **never introduce 3D elements** — keep everything 100% flat 2D hand-drawn ink & graph-paper style. Craft topic-specific `#sketch-wobble` SVGs using `useCurrentFrame()` and the bundled v3.0 primitives:
+- **Hand-Drawn Line Boil & 2D Parallax (Automatic):** `FontsAndFilters` animates `feTurbulence` `seed` every 5 frames (~6fps traditional animation wobble) and `GraphPaperBackground` gently drifts the 2D architect grid.
+- **X-Ray "Inspect Loupe" Cutaway (`InspectLoupeExamples.tsx` + `SceneWrapper.inspectZoom`):** Whenever explaining hidden internal mechanics (e.g. inside a closed water pump, roof insulation, wall pipes, or electrical breaker), draw the normal closed object first, then smoothly trigger `inspectZoom={{ startFrame, endFrame, scale: 1.2, focusX, focusY }}` while popping in a hand-drawn 2D magnifying glass with an SVG `<clipPath>` lens that reveals the live spinning impeller / flowing water / bouncing heat rays inside!
+- **Squash & Stretch Landing + 2D Dust Puffs (`MotionV3Primitives.tsx`):** Wrap hero cards dropping onto the wooden shelf in `<SquashLand>` paired with `<DustPuffs>` (`zIndex: 10`) on impact.
+- **Highlighter Wipe, Impact Shake & Comic Burst:** Use `transitionIn="highlighter-wipe"` (with `paper_flip.wav`) between major beats, and pair `shakeAtFrame={stampF}` with `<ComicImpactBurst>` (`zIndex: 10`) + `slam.wav` when a verdict stamp hits.
+- **Live Self-Drawing Callouts & Rolling Counters:** Use `<SketchDrawArrow>` (`strokeDashoffset` draw-on + `scribble.wav`) and `<RollingCounter>` (`tick.wav`) for key specs/numbers (`2.800 RPM`, `25°C ADEM!`, savings, etc.).
+- **Continuous Living SVG Physics:** swinging hanging lamps (`rotate(Math.sin(frame * 0.14) * 12)`), spinning fans/impellers, flowing `strokeDashoffset={-frame * 5}` wind/water streams, vibrating dry motors, bouncing coins, and beating hearts.
 - **Living Scene 5 Cutaway (`CurtainTeaserScene`):** build an actual 3-stage upgrading cutaway diagram (NOT 3 static colored boxes) where each step visually transforms the house/pipe/mechanism live!
-- **Cinema Camera Motion (`SceneWrapper`):** wire varied camera motion across the 7 scenes (`zoom-in`, `zoom-out`, `breathe`) and add `shakeAtFrame={stampF}` on `StampRevealScene` for tactile impact when the red stamp slams down.
 - **Cover Thumbnail (`src/CoverThumbnail.tsx`):** design a high-contrast `1080×1920` cover whose center `1080×1440` (`y = 240..1680`) is 100% safe for 3:4 profile grid crops (`ffmpeg -vf "crop=1080:1440:0:240"`).
 
 ### 4. Enforce Strict Visual & Audio Invariants + Visual QA Gate
@@ -64,7 +66,7 @@ Before rendering the final MP4, verify every invariant:
 - **Captions:** floating off-white top pill (`top: 300px`, `fontSize: 40`, `maxWidth: 990` to keep captions crisp on 1 line), bright yellow `#fbc50f` keyword highlight. Keep all stage graphics/tags at **`y >= 480px`**.
 - **Zero Pre-Entry Ghost Opacity:** every element waiting for a cue (`frame < triggerFrame`) MUST have `opacity: 0` or be conditionally unmounted — never `0.12–0.25` ghost placeholders. Run an opacity audit across `src/scenes/` and artwork files.
 - **Zero Stickman in Outro:** `OutroCtaScene` MUST NEVER contain a stickman or cartoon human figure — use the clean hero graphic, beating heart, and CTA pills.
-- **Audio Mix:** always include looped `bgm.wav` (`bgmVolume: 0.14`, `0.6s` fade-in/out) + synced SFX (`pop`, `ding`, `whoosh`, `slam`).
+- **Audio Mix:** always include looped `bgm.wav` (`bgmVolume: 0.14`, `0.6s` fade-in/out) + layered 2D Foley SFX (`pop`, `ding`, `whoosh`, `slam`, `scribble`, `paper_flip`, `tick`).
 - **Visual QA Inspection (Mandatory):**
   1. Run `npm run typecheck` (`tsc --noEmit`) — must pass with 0 errors.
   2. Run `npm run still` to render `out/cover_thumbnail.png` + 14 `out/stills/preview_s{1..7}_{early,peak}.png`, and crop `out/cover_thumbnail_3x4.png`.
@@ -85,7 +87,7 @@ Confirm `1080×1920`, `30/1 fps`, H.264 + AAC 48kHz stereo, and deliver clickabl
 | Cover Thumbnails | `out/cover_thumbnail.png` (`1080×1920`) & `out/cover_thumbnail_3x4.png` (`1080×1440`) |
 | Voice-Over | Gemini 3.8 Flash TTS (`Puck`) 1-call acting prompt, or ElevenLabs v3 (`eleven_v3`) |
 | Subtitle Sync | Local **Whisper `base`** (`word_timestamps=True`) acoustic alignment |
-| Camera & Motion | `SceneWrapper` (`zoom-in`, `zoom-out`, `breathe`, `shakeAtFrame`) + `useCurrentFrame()` SVG physics |
+| Camera & 2D Motion | `SceneWrapper` (`zoom-in`, `zoom-out`, `breathe`, `inspectZoom`, `highlighter-wipe`, `shakeAtFrame`), `MotionV3Primitives` (`SquashLand`, `DustPuffs`, `ComicImpactBurst`, `SketchDrawArrow`, `RollingCounter`), `InspectLoupeExamples` |
 | Design Tokens | `src/theme.ts` (`#eee8dd`, `#16161a`, `#ffc60b`, `#e63928`, `#159947`, `#2858f5`) |
 | Built-in Scenes | `shelf_hook`, `stamp_reveal`, `compare_bars`, `pivot_chip`, `curtain_teaser`, `growth_payoff`, `outro_cta` (no stickman) |
 | Scene Reference | [references/scene-catalog.md](./references/scene-catalog.md) |

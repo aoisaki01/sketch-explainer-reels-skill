@@ -1,43 +1,32 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
-import { COLORS, VIDEO_CONFIG } from "../theme";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { COLORS } from "../theme";
 
-export const GraphPaperBackground: React.FC = () => {
-  const grid = 80;
-  const cols = Math.ceil(VIDEO_CONFIG.width / grid) + 1;
-  const rows = Math.ceil(VIDEO_CONFIG.height / grid) + 1;
+interface GraphPaperBackgroundProps {
+  parallaxSpeed?: number;
+}
+
+/**
+ * Warm cream architect graph paper with subtle 2D parallax drift (zero 3D!).
+ */
+export const GraphPaperBackground: React.FC<GraphPaperBackgroundProps> = ({
+  parallaxSpeed = 0.25,
+}) => {
+  const frame = useCurrentFrame();
+  const offsetX = -(frame * parallaxSpeed) % 80;
+  const offsetY = -(frame * parallaxSpeed * 0.5) % 80;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.paper }}>
-      <svg
-        width={VIDEO_CONFIG.width}
-        height={VIDEO_CONFIG.height}
-        viewBox={`0 0 ${VIDEO_CONFIG.width} ${VIDEO_CONFIG.height}`}
-        style={{ position: "absolute", inset: 0 }}
-      >
-        {Array.from({ length: cols }).map((_, i) => (
-          <line
-            key={`v-${i}`}
-            x1={i * grid}
-            y1={0}
-            x2={i * grid}
-            y2={VIDEO_CONFIG.height}
-            stroke={COLORS.gridLine}
-            strokeWidth={2}
-          />
-        ))}
-        {Array.from({ length: rows }).map((_, j) => (
-          <line
-            key={`h-${j}`}
-            x1={0}
-            y1={j * grid}
-            x2={VIDEO_CONFIG.width}
-            y2={j * grid}
-            stroke={COLORS.gridLine}
-            strokeWidth={2}
-          />
-        ))}
-      </svg>
-    </AbsoluteFill>
+    <AbsoluteFill
+      style={{
+        backgroundColor: COLORS.paper,
+        backgroundImage: `
+          linear-gradient(to right, ${COLORS.gridLine} 2px, transparent 2px),
+          linear-gradient(to bottom, ${COLORS.gridLine} 2px, transparent 2px)
+        `,
+        backgroundSize: "80px 80px",
+        backgroundPosition: `${offsetX}px ${offsetY}px`,
+      }}
+    />
   );
 };

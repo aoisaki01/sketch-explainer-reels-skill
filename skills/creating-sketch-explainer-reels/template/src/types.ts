@@ -3,9 +3,10 @@ export type TransitionKind =
   | "slide-left"
   | "slide-up"
   | "diagonal-wipe"
+  | "highlighter-wipe"
   | "zoom";
 
-export type SfxKind = "pop" | "ding" | "whoosh" | "slam";
+export type SfxKind = "pop" | "ding" | "whoosh" | "slam" | "scribble" | "paper_flip" | "tick";
 
 export interface CaptionWord {
   text: string;
